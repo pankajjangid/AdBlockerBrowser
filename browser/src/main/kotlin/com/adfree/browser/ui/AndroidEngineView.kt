@@ -31,7 +31,9 @@ fun AndroidEngineView(
     val session = remember {
         val engine = EngineHolder.get(ctx)
         engine.createSession().apply {
-            settings.javascriptEnabled = enableJavaScript
+            // Note: javascriptEnabled is engine-level in Mozac/GeckoView, not per-session.
+            // It's set globally in EngineHolder. The BrowserConfig.enableJavaScript flag
+            // is currently advisory; per-session JS toggle is not supported by GeckoEngineSession.
             userAgent?.let { settings.userAgentString = it }
             if (enableAdBlock) {
                 settings.requestInterceptor = object : RequestInterceptor {
