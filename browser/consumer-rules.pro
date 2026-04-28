@@ -1,0 +1,3 @@
+-keep class org.mozilla.** { *; }
+-keep class com.adfree.browser.** { *; }
+-dontwarn org.mozilla.**
