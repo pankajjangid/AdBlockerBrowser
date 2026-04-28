@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
@@ -5,9 +7,13 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+kotlin {
+    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+}
+
 android {
     namespace = "com.adfree.browser"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 26
@@ -24,8 +30,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
-    kotlinOptions { jvmTarget = "17" }
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
@@ -57,7 +61,7 @@ dependencies {
     implementation(libs.mozac.browser.engine.gecko)
     implementation(libs.mozac.feature.session)
     implementation(libs.mozac.feature.webcompat)
-    implementation(libs.geckoview)
+    // GeckoView (geckoview-omni variant) pulled transitively by browser-engine-gecko
 
     implementation(libs.okhttp)
     implementation(libs.coroutines.android)

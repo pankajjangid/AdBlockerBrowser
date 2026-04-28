@@ -6,6 +6,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import mozilla.components.concept.engine.webextension.InstallationMethod
 import mozilla.components.concept.engine.webextension.WebExtension
 import okhttp3.OkHttpClient
 import java.io.File
@@ -36,10 +37,10 @@ class AdBlockManager(
         val ok = installer.ensureCached(refreshIntervalMillis)
         if (!ok) { activateFallback(); onResult(Outcome.UsingFallback("download failed")); return }
         engine.installWebExtension(
-            id = UBlockInstaller.EXT_ID,
             url = installer.cacheUri(),
+            installationMethod = InstallationMethod.FROM_FILE,
             onSuccess = { _: WebExtension -> onResult(Outcome.UBlockActive) },
-            onError = { _, throwable ->
+            onError = { throwable ->
                 activateFallback()
                 onResult(Outcome.UsingFallback("install failed: ${throwable.message}"))
             },

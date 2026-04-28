@@ -1,6 +1,6 @@
 package com.adfree.browser.adblock
 
-import android.net.Uri
+import java.net.URI
 
 class EasyListFallback private constructor(
     val blockRules: List<HostRule>,
@@ -9,7 +9,7 @@ class EasyListFallback private constructor(
     data class HostRule(val host: String)
 
     fun shouldBlock(url: String): Boolean {
-        val host = runCatching { Uri.parse(url).host }.getOrNull() ?: return false
+        val host = runCatching { URI(url).host }.getOrNull() ?: return false
         if (allowRules.any { host.matches(it.host) }) return false
         return blockRules.any { host.matches(it.host) }
     }
