@@ -44,11 +44,19 @@ supportFragmentManager.beginTransaction()
 
 ## First-time setup
 
-This repo doesn't ship the gradle-wrapper jar. Open in Android Studio (Hedgehog or newer) — Studio will generate `gradlew`, `gradlew.bat`, and `gradle/wrapper/gradle-wrapper.jar` automatically on first sync. Alternatively, if you have a system gradle installed:
+Wrapper is checked in — `./gradlew` (Linux/macOS) or `gradlew.bat` (Windows) works out of the box. Open in Android Studio Hedgehog or newer for IDE support.
+
+## Publishing
+
+Local install for testing in another project:
 
 ```bash
-gradle wrapper --gradle-version 8.11.1
+./gradlew :browser:publishToMavenLocal
 ```
+
+Consumers then add `mavenLocal()` and `implementation("com.adfree:browser:0.1.0")`.
+
+For JitPack: tag the commit (`git tag v0.1.0 && git push --tags`) and consumers add `maven("https://jitpack.io")` + `implementation("com.github.pankaj0619:AdBlockerBrowser:v0.1.0")`.
 
 ## How ad-blocking works
 

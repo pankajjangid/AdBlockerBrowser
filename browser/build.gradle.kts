@@ -5,7 +5,11 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.kotlin.compose)
+    `maven-publish`
 }
+
+group = "com.adfree"
+version = "0.1.0"
 
 kotlin {
     compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
@@ -41,6 +45,55 @@ android {
             "/META-INF/{AL2.0,LGPL2.1}",
             "/META-INF/LICENSE*",
         )
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+            withJavadocJar()
+        }
+    }
+}
+
+publishing {
+    publications {
+        register<MavenPublication>("release") {
+            groupId = project.group.toString()
+            artifactId = "browser"
+            version = project.version.toString()
+
+            afterEvaluate { from(components["release"]) }
+
+            pom {
+                name.set("AdFreeBrowser")
+                description.set(
+                    "Reusable Android library wrapping GeckoView with runtime-installed " +
+                        "uBlock Origin plus an EasyList fallback."
+                )
+                url.set("https://github.com/pankaj0619/AdBlockerBrowser")
+                licenses {
+                    license {
+                        name.set("Mozilla Public License 2.0")
+                        url.set("https://www.mozilla.org/en-US/MPL/2.0/")
+                    }
+                }
+                developers {
+                    developer {
+                        id.set("pankaj0619")
+                        name.set("Pankaj Kumar Jangid")
+                        email.set("pankaj0619@gmail.com")
+                    }
+                }
+                scm {
+                    url.set("https://github.com/pankaj0619/AdBlockerBrowser")
+                    connection.set("scm:git:https://github.com/pankaj0619/AdBlockerBrowser.git")
+                    developerConnection.set("scm:git:ssh://git@github.com/pankaj0619/AdBlockerBrowser.git")
+                }
+            }
+        }
+    }
+    repositories {
+        mavenLocal()
     }
 }
 
