@@ -70,7 +70,7 @@ publishing {
                     "Reusable Android library wrapping GeckoView with runtime-installed " +
                         "uBlock Origin plus an EasyList fallback."
                 )
-                url.set("https://github.com/pankaj0619/AdBlockerBrowser")
+                url.set("https://github.com/pankajjangid/AdBlockerBrowser")
                 licenses {
                     license {
                         name.set("Mozilla Public License 2.0")
@@ -79,15 +79,15 @@ publishing {
                 }
                 developers {
                     developer {
-                        id.set("pankaj0619")
+                        id.set("pankajjangid")
                         name.set("Pankaj Kumar Jangid")
                         email.set("pankaj0619@gmail.com")
                     }
                 }
                 scm {
-                    url.set("https://github.com/pankaj0619/AdBlockerBrowser")
-                    connection.set("scm:git:https://github.com/pankaj0619/AdBlockerBrowser.git")
-                    developerConnection.set("scm:git:ssh://git@github.com/pankaj0619/AdBlockerBrowser.git")
+                    url.set("https://github.com/pankajjangid/AdBlockerBrowser")
+                    connection.set("scm:git:https://github.com/pankajjangid/AdBlockerBrowser.git")
+                    developerConnection.set("scm:git:ssh://git@github.com/pankajjangid/AdBlockerBrowser.git")
                 }
             }
         }

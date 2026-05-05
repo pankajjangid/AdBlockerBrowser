@@ -56,7 +56,7 @@ Local install for testing in another project:
 
 Consumers then add `mavenLocal()` and `implementation("com.adfree:browser:0.1.0")`.
 
-For JitPack: tag the commit (`git tag v0.1.0 && git push --tags`) and consumers add `maven("https://jitpack.io")` + `implementation("com.github.pankaj0619:AdBlockerBrowser:v0.1.0")`.
+For JitPack: tag the commit (`git tag v0.1.0 && git push --tags`) and consumers add `maven("https://jitpack.io")` + `implementation("com.github.pankajjangid:AdBlockerBrowser:v0.1.0")`.
 
 ## How ad-blocking works
 
